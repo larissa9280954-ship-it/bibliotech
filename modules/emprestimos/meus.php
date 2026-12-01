@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../database/conexao.php';
@@ -5,14 +6,18 @@ require_once __DIR__ . '/../../database/conexao.php';
 exigirPerfil(['aluno']);
 
 $stmt = $pdo->prepare(
-    "SELECT l.titulo, l.autor, e.data_retirada,
+    "SELECT l.titulo, e.data_retirada,
             e.data_devolucao_prevista, e.data_devolucao_real, e.status
      FROM emprestimos e
      INNER JOIN livros l ON l.id = e.livro_id
      WHERE e.usuario_id = :usuario_id
      ORDER BY e.id DESC"
 );
-$stmt->execute(['usuario_id' => $_SESSION['usuario_id']]);
+
+$stmt->execute([
+    'usuario_id' => $_SESSION['usuario_id']
+]);
+
 $emprestimos = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
